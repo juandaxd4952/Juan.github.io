@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Día de la Mujer</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+h1{
+margin-top:30px;
+font-size:32px;
+}
+
+p{
+font-size:18px;
+max-width:90%;
+margin:auto;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.word{
+position:absolute;
+color:#ff4d6d;
+font-size:16px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-50px);
+opacity:1;
+}
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>💜 Feliz Día de la Mujer 💜</h1>
+
+<p>
+Para mi mejor amiga: gracias por estar siempre, por escucharme,
+por sacarme una sonrisa incluso en mis peores días.
+Eres una persona increíble y hoy celebramos lo maravillosa que eres.
+</p>
+
+<canvas id="heart"></canvas>
+
+<script>
+
+const canvas = document.getElementById("heart")
+const ctx = canvas.getContext("2d")
+
+function resize(){
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+}
+
+resize()
+window.addEventListener("resize", resize)
+
+let t = 0
+
+function heartX(k){
+return 15*Math.pow(Math.sin(k),3)
+}
+
+function heartY(k){
+return 12*Math.cos(k)
+-5*Math.cos(2*k)
+-2*Math.cos(3*k)
+-Math.cos(4*k)
+}
+
+function draw(){
+
+let x = heartX(t)*15 + canvas.width/2
+let y = -heartY(t)*15 + canvas.height/2
+
+ctx.beginPath()
+ctx.arc(x,y,2,0,Math.PI*2)
+ctx.fillStyle="red"
+ctx.fill()
+
+t += 0.02
+
+if(t > Math.PI*2){
+t = 0
+ctx.clearRect(0,0,canvas.width,canvas.height)
+}
+
+requestAnimationFrame(draw)
+}
+
+draw()
+
+function createWord(){
+
+const word = document.createElement("div")
+word.className = "word"
+word.innerText = "I love you"
+
+word.style.left = Math.random()*window.innerWidth + "px"
+word.style.animationDuration = (4 + Math.random()*4) + "s"
+
+document.body.appendChild(word)
+
+setTimeout(()=>{
+word.remove()
+},8000)
+
+}
+
+setInterval(createWord,350)
+
+</script>
+
+</body>
+</html>
